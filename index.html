@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كنز المنجم</title>
+<meta name="claude:search" content="A playable pixel-art mining game in Arabic, in the falling-rocks puzzle style of old Nokia phone games such as Super Miners and Boulder Dash. The player digs through ground, collects gems, avoids stones and ghosts, and leaves through a door, using touch buttons or the keyboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#2d1a33">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700&family=Lalezar&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="title">
+<header>
+  <div class="stat" title="الجواهر"><canvas id="i-gem" width="16" height="16"></canvas><b id="gems" dir="ltr">0/0</b></div>
+  <div class="stat" title="الثواني الباقية"><canvas id="i-time" width="16" height="16"></canvas><b id="time">0</b></div>
+  <div class="stat" title="المحاولات"><canvas id="i-life" width="16" height="16"></canvas><b id="lives">3</b></div>
+  <div class="stat" title="كرات النار"><canvas id="i-fire" width="16" height="16"></canvas><b id="fire">0</b></div>
+  <span class="space"></span>
+  <button id="restart" aria-label="إعادة المرحلة (تكلف محاولة)" title="إعادة المرحلة (تكلف محاولة)"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M7 3v4h4"/></svg></button>
+  <button id="mute" aria-label="كتم الصوت" title="كتم الصوت"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 9q3 3 0 6"/><path class="slash" d="M4 4l16 16"/></svg></button>
+  <button id="pause" aria-label="إيقاف مؤقت" title="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</header>
+<main>
+  <canvas id="view" role="img" aria-label="منجم فيه صخور وجواهر وأشباح"></canvas>
+  <p id="sign" aria-live="polite"></p>
+  <section id="panel">
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <button id="go"></button>
+    <div id="help">
+      <p class="keys">الأسهم للحركة والحفر، والمسافة مع سهم لاستعمال القوة عن بعد.</p>
+      <p class="taps">الأسهم للحركة والحفر. المس زر الفعل ثم اتجاهًا لاستعمال القوة عن بعد.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div id="pad" role="group" aria-label="أزرار الاتجاه">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <path class="cross" d="M42 6h36a6 6 0 0 1 6 6v24h24a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H84v24a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6V84H12a6 6 0 0 1-6-6V42a6 6 0 0 1 6-6h24V12a6 6 0 0 1 6-6z"/>
+      <path class="up" d="M60 15l12 15H48z"/><path class="down" d="M60 105l12-15H48z"/>
+      <path class="left" d="M15 60l15-12v24z"/><path class="right" d="M105 60L90 48v24z"/>
+    </svg>
+  </div>
+  <button id="action">الفعل</button>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

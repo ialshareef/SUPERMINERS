@@ -112,6 +112,12 @@ export class Mine {
       this.fire--;
       Object.assign(target, { kind: 'fireball', dir, falling: false });
       this.emit('ignite', x, y);
+    } else if (target.kind === 'stone') {
+      // Without a fireball, the power shoves the stone one cell if there is room behind it.
+      const [dx, dy] = DIRS[dir];
+      if (dy !== 0 || target.falling || this.at(x + dx, y)) return;
+      this.move(x, y, x + dx, y);
+      this.emit('push', x, y);
     } else this.take(target, x, y);
   }
 

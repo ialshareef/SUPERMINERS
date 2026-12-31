@@ -50,6 +50,15 @@ test('stones can be pushed sideways into free space only', () => {
   assert.equal(run(mine(['#####', '#Po.#', '#####']), 'right', 'right', 'right').hero.x, 1);
 });
 
+test('the power key pushes a stone only when the cell behind it is free', () => {
+  const push = { dir: 'right', action: true };
+  const m = run(mine(['######', '#Po .#', '######']), push);
+  assert.equal(kind(m, 3, 1), 'stone');
+  assert.equal(m.hero.x, 1, 'the hero stays in place');
+  run(m, 'right', push);
+  assert.equal(kind(m, 3, 1), 'stone', 'ground behind it blocks the push');
+});
+
 test('a stone dropped on a golden ghost leaves gems', () => {
   const m = mine(['#####', '# o #', '#   #', '#=G=#', '#===#', '#P..#', '#####']);
   run(m, ...Array(4).fill(null));
@@ -65,7 +74,8 @@ test('touching a ghost costs the life', () => {
 test('a fireball rolls and breaks a brick wall without hurting its shooter', () => {
   const m = mine(['########', '#Po  =*#', '########']);
   run(m, { dir: 'right', action: true });
-  assert.equal(kind(m, 2, 1), 'stone', 'needs the bonus first');
+  assert.equal(kind(m, 3, 1), 'stone', 'without the bonus it is only pushed');
+  run(m, 'right');
   m.fire = 1;
   run(m, { dir: 'right', action: true }, ...Array(9).fill(null));
   assert.equal(kind(m, 5, 1), null);

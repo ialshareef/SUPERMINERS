@@ -8,7 +8,9 @@ export const RULES = {
   exitDoor: true,         // guess: a door opens after the last gem (false = win at once)
   rollOffWalls: true,     // manual: stones and gems slide off walls and off each other,
                           //         but not when they rest on the ground
-  pushTicks: 2,           // guess: steps of pushing before a stone moves
+  // The action button plus a direction pushes a stone at once if the cell behind it is
+  // free (asked for by fawaz). While a fireball is carried, it lights the stone instead (manual).
+  pushTicks: 2,           // guess: steps of walking into a stone before it moves
   ghostTicks: 2,          // guess: steps per ghost move
   ghostFollowsWall: true, // guess: ghosts keep a wall on their left (false = back and forth)
   boomTicks: 4,           // guess: how long an explosion burns

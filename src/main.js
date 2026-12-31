@@ -137,6 +137,8 @@ function frame(now) {
   $('time').parentElement.classList.toggle('low', mine.secondsLeft <= 15);
   const text = sign(now);
   if (text) put('sign', text);
+  // The sign goes to the half of the view the hero is not in.
+  $('sign').classList.toggle('low', renderer.heroHeight < .5);
   $('sign').classList.toggle('on', Boolean(text));
   requestAnimationFrame(frame);
 }

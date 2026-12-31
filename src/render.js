@@ -72,6 +72,8 @@ export class Renderer {
     const ox = Math.round(-this.camera.x + (Math.random() - .5) * jolt);
     const oy = Math.round(-this.camera.y + (Math.random() - .5) * jolt);
 
+    this.heroHeight = (oy + (hy + .5) * S) / H; // 0 = top of the view, 1 = bottom
+
     g.imageSmoothingEnabled = false;
     g.fillStyle = '#4a2b4d';
     g.fillRect(0, 0, W, H);

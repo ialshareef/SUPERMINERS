@@ -15,11 +15,12 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
 button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 header { display: flex; align-items: center; gap: 14px; padding: 4px 12px; background: var(--rock); }
-.stat { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; }
+/* Numbers never shrink, so large phone fonts cannot push them over the icons; the buttons give way. */
+.stat { flex: none; display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; }
 .stat canvas { width: 24px; height: 24px; image-rendering: pixelated; flex: none; }
 .stat.low { color: #ff8d7a; }
 .space { flex: 1; }
-header button { padding: 0; width: 44px; height: 44px; margin-inline: -6px; background: none; flex: none; }
+header button { padding: 0; width: 44px; height: 44px; margin-inline: -6px; background: none; flex: 0 1 44px; min-width: 32px; }
 svg { display: block; width: 100%; height: 100%; }
 header svg { padding: 9px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .slash, .off .wave { display: none; }
@@ -29,10 +30,11 @@ main { position: relative; flex: 1; min-height: 0; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #sign {
   position: absolute; inset-inline: 0; top: 10px; margin: 0 auto; width: fit-content; max-width: calc(100% - 24px);
-  padding: 5px 16px; background: var(--sand); color: var(--ink); font-weight: 700; text-align: center;
+  padding: 4px 14px; line-height: 1.35; text-wrap: balance; background: var(--sand); color: var(--ink); font-weight: 700; text-align: center;
   border-radius: 6px; box-shadow: 0 4px 0 #c99a6a; opacity: 0; transition: opacity .2s; pointer-events: none;
 }
 #sign.on { opacity: 1; }
+#sign.low { top: auto; bottom: 14px; }
 
 #panel {
   position: absolute; inset: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -79,4 +81,10 @@ footer { display: none; }
   #panel p { margin-top: 4px; max-width: none; }
   #go { margin-top: 12px; }
 }
-@media (max-width: 380px) { header { gap: 10px; padding-inline: 8px; } .stat { font-size: 17px; } }
+@media (max-width: 430px) {
+  header { gap: 9px; padding-inline: 8px; }
+  .stat { gap: 3px; font-size: 16px; }
+  .stat canvas { width: 20px; height: 20px; }
+  header button { margin-inline: -4px; }
+  header svg { padding: 8px 4px; }
+}
